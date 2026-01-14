@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Game - Euclid's Cheese</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container join-page">
+    <h1>Join Game</h1>
+    <p class="subtitle">Enter the game code to join</p>
+
+    <div class="join-form">
+      <input
+        type="text"
+        id="gameCodeInput"
+        class="game-code-input"
+        placeholder="Enter game code"
+        maxlength="6"
+        autocomplete="off"
+      >
+      <button class="btn" id="joinBtn">Join Game</button>
+      <button class="btn btn-secondary" onclick="window.location.href='index.html'">Back</button>
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+  </div>
+
+  <script>
+    const joinBtn = document.getElementById('joinBtn');
+    const gameCodeInput = document.getElementById('gameCodeInput');
+    const errorMessage = document.getElementById('errorMessage');
+
+    gameCodeInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase();
+    });
+
+    joinBtn.addEventListener('click', () => {
+      const code = gameCodeInput.value.trim();
+      if (code.length === 0) {
+        errorMessage.textContent = 'Please enter a game code';
+        return;
+      }
+      window.location.href = `lobby.html?code=${code}`;
+    });
+
+    gameCodeInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        joinBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

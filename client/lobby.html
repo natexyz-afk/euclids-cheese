@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby - Euclid's Cheese</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container lobby-page">
+    <h1>Game Lobby</h1>
+
+    <div class="game-code-display">
+      <p>Game Code:</p>
+      <div class="code" id="gameCode">----</div>
+    </div>
+
+    <div class="name-input-section">
+      <label for="playerNameInput">Your Name:</label>
+      <input
+        type="text"
+        id="playerNameInput"
+        class="player-name-input"
+        placeholder="Enter your name"
+        maxlength="20"
+        autocomplete="off"
+      >
+      <button class="btn btn-small" id="setNameBtn">Set Name</button>
+    </div>
+
+    <div class="players-section">
+      <h2>Players (<span id="playerCount">0</span>/10)</h2>
+      <div id="playersList" class="players-list"></div>
+    </div>
+
+    <div class="lobby-controls">
+      <button class="btn" id="startGameBtn" style="display: none;">Start Game</button>
+      <button class="btn btn-secondary" id="leaveLobbyBtn">Leave Lobby</button>
+    </div>
+
+    <div id="lobbyStatus" class="status"></div>
+  </div>
+
+  <!-- Game UI (hidden until game starts) -->
+  <div class="container game-container" id="gameContainer" style="display: none;">
+    <h1>Euclid's Cheese</h1>
+
+    <div id="status" class="status">
+      <p>Game starting...</p>
+    </div>
+
+    <div id="game-info" class="game-info">
+      <p id="instructions">Waiting for game to start...</p>
+      <p id="round-info"></p>
+    </div>
+
+    <div id="controls" class="controls">
+      <button id="lockInBtn" class="btn" disabled>Lock In Selection</button>
+      <button id="continueBtn" class="btn" style="display: none;">Continue to Next Round</button>
+    </div>
+
+    <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="lobby-client.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
